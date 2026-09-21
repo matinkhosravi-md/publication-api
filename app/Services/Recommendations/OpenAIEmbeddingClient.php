@@ -71,6 +71,9 @@ class OpenAIEmbeddingClient implements EmbeddingClientInterface
         }
 
         $payload = json_decode((string) $response->getBody(), true);
+        if (!is_array($payload)) {
+            throw new RecommendationServiceException('The OpenAI embedding response was not valid JSON.');
+        }
         $vector = $payload['data'][0]['embedding'] ?? null;
         if (!is_array($vector) || count($vector) === 0) {
             throw new RecommendationServiceException('The OpenAI embedding response did not contain a vector.');

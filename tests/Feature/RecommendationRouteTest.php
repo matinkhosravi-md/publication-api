@@ -11,10 +11,12 @@ class RecommendationRouteTest extends TestCase
 {
     public function test_recommendation_endpoint_is_a_get_route_protected_by_api_authentication(): void
     {
-        $route = Route::getRoutes()->match(Request::create('/api/v1/product/recommendations', 'GET'));
+        foreach (['/api/v1/product/recommendations', '/api/v1/users/product/recommendations'] as $uri) {
+            $route = Route::getRoutes()->match(Request::create($uri, 'GET'));
 
-        $this->assertSame(RecommendationController::class . '@index', $route->getActionName());
-        $this->assertContains('GET', $route->methods());
-        $this->assertContains('auth:api', $route->gatherMiddleware());
+            $this->assertSame(RecommendationController::class . '@index', $route->getActionName());
+            $this->assertContains('GET', $route->methods());
+            $this->assertContains('auth:api', $route->gatherMiddleware());
+        }
     }
 }

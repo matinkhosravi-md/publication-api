@@ -77,7 +77,9 @@ class QdrantClient implements VectorStoreInterface
     {
         $this->collectionInfo();
         try {
-            $this->request('DELETE', $this->collectionPath());
+            $this->request('DELETE', $this->collectionPath(), [
+                'query' => ['wait' => 'true'],
+            ]);
         } catch (RecommendationServiceException $exception) {
             if ($exception->getCode() !== 404) {
                 throw $exception;
@@ -203,7 +205,7 @@ class QdrantClient implements VectorStoreInterface
         if (!is_array($payload)) {
             throw new RecommendationServiceException('Qdrant returned an invalid JSON response.');
         }
-        if (isset($payload['status']['error'])) {
+        if (is_array($payload['status'] ?? null) && isset($payload['status']['error'])) {
             throw new RecommendationServiceException('Qdrant returned an error: ' . $payload['status']['error']);
         }
 

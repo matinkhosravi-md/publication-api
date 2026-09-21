@@ -7,6 +7,7 @@ use App\Services\Recommendations\QdrantClient;
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
 use Tests\TestCase;
 
@@ -56,6 +57,32 @@ class RecommendationProviderClientsTest extends TestCase
         $client->ensureCollection($embeddingClient);
 
         $this->assertSame(1, $embeddingClient->dimensionCalls);
+    }
+
+    public function test_qdrant_search_sends_a_flat_has_id_exclusion_filter(): void
+    {
+        config([
+            'services.qdrant.url' => 'http://qdrant.test',
+            'services.qdrant.collection' => 'products',
+            'services.qdrant.api_key' => null,
+        ]);
+        $history = [];
+        $handler = HandlerStack::create(new MockHandler([
+            new Response(200, [], json_encode(['result' => []])),
+            new Response(200, [], json_encode(['result' => []])),
+        ]));
+        $handler->push(Middleware::history($history));
+        $client = new QdrantClient(new Client([
+            'handler' => $handler,
+            'base_uri' => 'http://qdrant.test/',
+        ]));
+
+        $client->search([1, 2, 3], [10, 11], new FakeProviderEmbeddingClient());
+
+        $body = json_decode((string) $history[1]['request']->getBody(), true);
+        $this->assertSame([
+            ['has_id' => [10, 11]],
+        ], $body['filter']['must_not']);
     }
 }
 
