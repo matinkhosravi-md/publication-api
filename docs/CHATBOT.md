@@ -7,12 +7,21 @@ The frontend calls Laravel; it must not call the private completion service dire
 Set the private endpoint in the Laravel environment:
 
 ```dotenv
+RAG_ACTIVATED=true
 CHATBOT_URL=https://private-service.example/internal/chat/completions
 CHATBOT_KEY=your-static-private-service-bearer-token
 CHATBOT_TIMEOUT=30
+
+# Used only when RAG_ACTIVATED=false.
+OPENAI_BASEURL=https://api.openai.com/v1
+OPENAI_KEY=your-openai-compatible-service-key
+OPENAI_MODEL=your-model
 ```
 
-The endpoint is read by `config/services.php` and is never returned to the client.
+When `RAG_ACTIVATED=true` (the default), only the private RAG configuration is
+used. OpenAI settings are not validated or contacted. When
+`RAG_ACTIVATED=false`, only the OpenAI-compatible settings are used; the RAG
+URL and key are not validated or contacted.
 
 ## Request
 
@@ -30,7 +39,7 @@ The request must use the existing JWT authentication (`Authorization: Bearer <to
 
 ## Private service contract
 
-Laravel sends a server-side request to `CHATBOT_URL`:
+When RAG is enabled, Laravel sends a server-side request to `CHATBOT_URL`:
 
 The request includes the static server-side bearer token:
 
@@ -50,6 +59,30 @@ The private service must return:
 ```json
 {
   "response": "..."
+}
+```
+
+## OpenAI-compatible contract
+
+When RAG is disabled, Laravel sends a standard chat-completions request to
+`OPENAI_BASEURL/chat/completions`:
+
+```json
+{
+  "model": "your-model",
+  "messages": [
+    {"role": "user", "content": "What is this book about?"}
+  ]
+}
+```
+
+The service must return the standard response shape:
+
+```json
+{
+  "choices": [
+    {"message": {"content": "..."}}
+  ]
 }
 ```
 

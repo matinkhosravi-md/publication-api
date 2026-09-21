@@ -83,4 +83,102 @@ class ChatbotClientTest extends TestCase
         $this->expectException(ChatbotException::class);
         app(ChatbotClient::class)->complete('Question', []);
     }
+
+    public function test_rag_branch_does_not_read_or_call_openai_configuration(): void
+    {
+        config([
+            'services.chatbot.rag_activated' => true,
+            'services.chatbot.url' => 'http://private-chat.test/completions',
+            'services.chatbot.key' => 'test-chatbot-key',
+            'services.openai.base_url' => 'http://invalid-openai.test',
+            'services.openai.key' => null,
+            'services.openai.model' => null,
+        ]);
+        Http::fake([
+            'http://private-chat.test/*' => Http::response(['response' => 'RAG answer'], 200),
+            'http://invalid-openai.test/*' => Http::response(['choices' => []], 500),
+        ]);
+
+        $this->assertSame('RAG answer', app(ChatbotClient::class)->complete('Question', [4, 9]));
+
+        Http::assertSentCount(1);
+        Http::assertSent(function ($request) {
+            return $request->url() === 'http://private-chat.test/completions';
+        });
+    }
+
+    public function test_non_rag_branch_does_not_read_or_call_rag_configuration(): void
+    {
+        config([
+            'services.chatbot.rag_activated' => false,
+            'services.chatbot.url' => 'http://invalid-rag.test/completions',
+            'services.chatbot.key' => null,
+            'services.openai.base_url' => 'http://openai-compatible.test/v1',
+            'services.openai.key' => 'test-openai-key',
+            'services.openai.model' => 'test-model',
+        ]);
+        Http::fake([
+            'http://openai-compatible.test/*' => Http::response([
+                'choices' => [
+                    ['message' => ['content' => 'OpenAI answer']],
+                ],
+            ], 200),
+            'http://invalid-rag.test/*' => Http::response(['response' => 'wrong branch'], 500),
+        ]);
+
+        $this->assertSame('OpenAI answer', app(ChatbotClient::class)->complete('Question', [4, 9]));
+
+        Http::assertSentCount(1);
+        Http::assertSent(function ($request) {
+            return $request->url() === 'http://openai-compatible.test/v1/chat/completions'
+                && $request->method() === 'POST'
+                && $request->hasHeader('Authorization', 'Bearer test-openai-key')
+                && $request->data() === [
+                    'model' => 'test-model',
+                    'messages' => [
+                        ['role' => 'user', 'content' => 'Question'],
+                    ],
+                ];
+        });
+    }
+
+    public function test_non_rag_branch_accepts_a_base_url_that_already_contains_chat_completions(): void
+    {
+        config([
+            'services.chatbot.rag_activated' => false,
+            'services.openai.base_url' => 'http://openai-compatible.test/v1/chat/completions',
+            'services.openai.key' => 'test-openai-key',
+            'services.openai.model' => 'test-model',
+        ]);
+        Http::fake([
+            '*' => Http::response([
+                'choices' => [['message' => ['content' => 'OpenAI answer']]],
+            ], 200),
+        ]);
+
+        app(ChatbotClient::class)->complete('Question', []);
+
+        Http::assertSent(function ($request) {
+            return $request->url() === 'http://openai-compatible.test/v1/chat/completions';
+        });
+    }
+
+    public function test_non_rag_branch_requires_only_openai_configuration(): void
+    {
+        config([
+            'services.chatbot.rag_activated' => false,
+            'services.chatbot.url' => null,
+            'services.chatbot.key' => null,
+            'services.openai.base_url' => 'http://openai-compatible.test/v1',
+            'services.openai.key' => 'test-openai-key',
+            'services.openai.model' => 'test-model',
+        ]);
+        Http::fake([
+            '*' => Http::response([
+                'choices' => [['message' => ['content' => 'OpenAI answer']]],
+            ], 200),
+        ]);
+
+        $this->assertSame('OpenAI answer', app(ChatbotClient::class)->complete('Question', []));
+    }
 }
