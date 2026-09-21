@@ -112,7 +112,12 @@ class ProductVectorizationService
 
     private function configured(string $key, $default)
     {
-        return function_exists('config') && function_exists('app') && app()->bound('config')
+        if (!function_exists('config') || !function_exists('app')) {
+            return $default;
+        }
+
+        $container = app();
+        return $container && method_exists($container, 'bound') && $container->bound('config')
             ? config($key, $default)
             : $default;
     }

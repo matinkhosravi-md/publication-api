@@ -162,18 +162,21 @@ class ProductRecommendationService
 
     private function usesRedis(): bool
     {
-        return function_exists('config')
-            && function_exists('app')
-            && app()->bound('config')
-            && config('cache.default') === 'redis';
+        return $this->configurationIsAvailable() && config('cache.default') === 'redis';
     }
 
     private function configured(string $key, $default)
     {
-        return function_exists('config')
-            && function_exists('app')
-            && app()->bound('config')
-            ? config($key, $default)
-            : $default;
+        return $this->configurationIsAvailable() ? config($key, $default) : $default;
+    }
+
+    private function configurationIsAvailable(): bool
+    {
+        if (!function_exists('config') || !function_exists('app')) {
+            return false;
+        }
+
+        $container = app();
+        return $container && method_exists($container, 'bound') && $container->bound('config');
     }
 }
