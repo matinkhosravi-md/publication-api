@@ -1,0 +1,32 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\Course;
+use App\Models\Product;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+class CourseFactory extends Factory
+{
+    /**
+     * The name of the factory's corresponding model.
+     *
+     * @var string
+     */
+    protected $model = Course::class;
+
+    /**
+     * Define the model's default state.
+     *
+     * @return array
+     */
+    public function definition()
+    {
+        return [
+            'product_id' => Product::factory()->create()->id,
+            'title' => $this->faker->title(),
+            'description' => $this->faker->text(),
+            'episode_count' => $this->faker->randomDigit(1 , 15)
+        ];
+    }
+}

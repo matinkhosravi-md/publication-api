@@ -1,0 +1,339 @@
+[
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "api/v1/admin/bulk-product-imports/template",
+        "name": null,
+        "action": "App\\Http\\Controllers\\api\\v1\\admin\\BulkProductImportController@template",
+        "middleware": [
+            "api",
+            "auth:api",
+            "admin"
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "api/v1/admin/bulk-product-imports/archives",
+        "name": null,
+        "action": "App\\Http\\Controllers\\api\\v1\\admin\\BulkProductImportController@archives",
+        "middleware": [
+            "api",
+            "auth:api",
+            "admin"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/admin/bulk-product-imports/archives",
+        "name": null,
+        "action": "App\\Http\\Controllers\\api\\v1\\admin\\BulkProductImportController@upload",
+        "middleware": [
+            "api",
+            "auth:api",
+            "admin"
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "api/v1/admin/bulk-product-imports",
+        "name": null,
+        "action": "App\\Http\\Controllers\\api\\v1\\admin\\BulkProductImportController@index",
+        "middleware": [
+            "api",
+            "auth:api",
+            "admin"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/admin/bulk-product-imports",
+        "name": null,
+        "action": "App\\Http\\Controllers\\api\\v1\\admin\\BulkProductImportController@store",
+        "middleware": [
+            "api",
+            "auth:api",
+            "admin"
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "api/v1/admin/bulk-product-imports/{id}",
+        "name": null,
+        "action": "App\\Http\\Controllers\\api\\v1\\admin\\BulkProductImportController@show",
+        "middleware": [
+            "api",
+            "auth:api",
+            "admin"
+        ]
+    },
+    {
+        "methods": [
+            "PUT"
+        ],
+        "uri": "api/v1/admin/bulk-product-imports/{id}",
+        "name": null,
+        "action": "App\\Http\\Controllers\\api\\v1\\admin\\BulkProductImportController@update",
+        "middleware": [
+            "api",
+            "auth:api",
+            "admin"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/admin/bulk-product-imports/{id}/confirm",
+        "name": null,
+        "action": "App\\Http\\Controllers\\api\\v1\\admin\\BulkProductImportController@confirm",
+        "middleware": [
+            "api",
+            "auth:api",
+            "admin"
+        ]
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "api/v1/admin/bulk-product-imports/{id}",
+        "name": null,
+        "action": "App\\Http\\Controllers\\api\\v1\\admin\\BulkProductImportController@destroy",
+        "middleware": [
+            "api",
+            "auth:api",
+            "admin"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/panel/login",
+        "name": null,
+        "action": "App\\Http\\Controllers\\api\\v1\\PanelAuthController@login",
+        "middleware": [
+            "api"
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "api/v1/users/payment/result",
+        "name": null,
+        "action": "App\\Http\\Controllers\\api\\v1\\PaymentResultController@status",
+        "middleware": [
+            "api",
+            "auth:api"
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "api/v1/users/product/byType",
+        "name": null,
+        "action": "App\\Http\\Controllers\\api\\v1\\HomeProductTypeController@index",
+        "middleware": [
+            "api",
+            "auth:api",
+            "verifiedPhone",
+            "has.profile"
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "api/v1/admin/product/{product}/preview",
+        "name": null,
+        "action": "App\\Http\\Controllers\\api\\v1\\admin\\ProductPreviewController@show",
+        "middleware": [
+            "api",
+            "auth:api",
+            "admin"
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "api/v1/admin/product/{product}/preview/{episode}/sample/{file}",
+        "name": "admin.product.preview.sample",
+        "action": "App\\Http\\Controllers\\api\\v1\\admin\\ProductPreviewController@sampleFile",
+        "middleware": [
+            "api",
+            "auth:api",
+            "admin"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/admin/file/upload-temp",
+        "name": null,
+        "action": "App\\Http\\Controllers\\api\\v1\\admin\\FileController@uploadTemp",
+        "middleware": [
+            "api",
+            "auth:api",
+            "admin"
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "api/v1/admin/order/index",
+        "name": null,
+        "action": "App\\Http\\Controllers\\api\\v1\\admin\\OrderController@index",
+        "middleware": [
+            "api",
+            "auth:api",
+            "admin"
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "api/v1/admin/order/summary",
+        "name": null,
+        "action": "App\\Http\\Controllers\\api\\v1\\admin\\OrderController@summary",
+        "middleware": [
+            "api",
+            "auth:api",
+            "admin"
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "api/v1/admin/order/show",
+        "name": null,
+        "action": "App\\Http\\Controllers\\api\\v1\\admin\\OrderController@show",
+        "middleware": [
+            "api",
+            "auth:api",
+            "admin"
+        ]
+    },
+    {
+        "methods": [
+            "PUT"
+        ],
+        "uri": "api/v1/admin/order/seen",
+        "name": null,
+        "action": "App\\Http\\Controllers\\api\\v1\\admin\\OrderController@seen",
+        "middleware": [
+            "api",
+            "auth:api",
+            "admin"
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "payment/fake/entry/{order}",
+        "name": "payment.fake.entry",
+        "action": "App\\Http\\Controllers\\api\\v1\\FakePaymentController@entry",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "payment/fake/checkout/{order}",
+        "name": "payment.fake.start",
+        "action": "App\\Http\\Controllers\\api\\v1\\FakePaymentController@start",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "payment/fake/{reference}",
+        "name": "payment.fake.show",
+        "action": "App\\Http\\Controllers\\api\\v1\\FakePaymentController@show",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "payment/fake/{reference}/success",
+        "name": "payment.fake.success",
+        "action": "App\\Http\\Controllers\\api\\v1\\FakePaymentController@success",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "payment/fake/{reference}/fail",
+        "name": "payment.fake.fail",
+        "action": "App\\Http\\Controllers\\api\\v1\\FakePaymentController@fail",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "payment/result/failure",
+        "name": "payment.result.failure",
+        "action": "App\\Http\\Controllers\\api\\v1\\PaymentResultController@failure",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "payment/result/{payment}",
+        "name": "payment.result",
+        "action": "App\\Http\\Controllers\\api\\v1\\PaymentResultController@show",
+        "middleware": [
+            "web"
+        ]
+    }
+]

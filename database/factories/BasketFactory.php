@@ -1,0 +1,37 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Enums\BasketTypeEnum;
+use App\Models\Basket;
+use App\Models\Package;
+use App\Models\Product;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+class BasketFactory extends Factory
+{
+    /**
+     * The name of the factory's corresponding model.
+     *
+     * @var string
+     */
+    protected $model = Basket::class;
+
+    /**
+     * Define the model's default state.
+     *
+     * @return array
+     */
+    public function definition()
+    {
+        return [
+            'user_id' => User::factory(),
+            'product_id' => Product::factory(),
+            'package_id' => Package::factory(),
+            'quantity' => $this->faker->numberBetween(1,10),
+            'price' => $this->faker->randomDigitNotZero(),
+            'type' => BasketTypeEnum::PRODUCT()->value,
+        ];
+    }
+}
