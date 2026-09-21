@@ -20,11 +20,31 @@ class ChatbotClient
      */
     public function complete(string $prompt, array $referenceIds): string
     {
-        if (!config('services.chatbot.rag_activated', true)) {
+        if (!$this->ragActivated()) {
             return $this->completeWithoutRag($prompt);
         }
 
         return $this->completeWithRag($prompt, $referenceIds);
+    }
+
+    protected function ragActivated(): bool
+    {
+        $value = config('services.chatbot.rag_activated', true);
+
+        if (is_bool($value)) {
+            return $value;
+        }
+
+        if ($value === null) {
+            return true;
+        }
+
+        if (is_string($value)) {
+            $parsed = filter_var($value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+            return $parsed === null ? true : $parsed;
+        }
+
+        return (bool) $value;
     }
 
     /**
@@ -106,7 +126,17 @@ class ChatbotClient
             }
 
             $payload = $response->json();
-            $content = $payload['choices'][0]['message']['content'] ?? null;
+            $content = null;
+            if (is_array($payload)
+                && isset($payload['choices'][0])
+                && is_array($payload['choices'][0])
+                && isset($payload['choices'][0]['message'])
+                && is_array($payload['choices'][0]['message'])
+                && isset($payload['choices'][0]['message']['content'])
+                && is_string($payload['choices'][0]['message']['content'])) {
+                $content = $payload['choices'][0]['message']['content'];
+            }
+
             if (!is_string($content)) {
                 throw new ChatbotException('OpenAI-compatible chatbot service returned an invalid response.');
             }
