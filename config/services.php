@@ -30,4 +30,18 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'openai' => [
+        'base_url' => env('OPENAI_BASEURL', 'https://api.openai.com/v1'),
+        'key' => env('OPENAI_KEY'),
+        'embedding_model' => env('OPENAI_EMBEDDING_MODEL'),
+        'timeout' => (float) env('OPENAI_TIMEOUT', 30),
+    ],
+
+    'qdrant' => [
+        'url' => env('QDRANT_URL', 'http://127.0.0.1:6333'),
+        'api_key' => env('QDRANT_API_KEY'),
+        'collection' => env('QDRANT_COLLECTION', 'pnashr_products'),
+        'timeout' => (float) env('QDRANT_TIMEOUT', 30),
+    ],
+
 ];
