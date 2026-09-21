@@ -62,3 +62,7 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Product recommendations
+
+Configuration, revectorization, the authenticated recommendation endpoint, and Redis behavior are documented in [docs/PRODUCT_RECOMMENDATIONS.md](docs/PRODUCT_RECOMMENDATIONS.md).

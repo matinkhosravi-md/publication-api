@@ -44,6 +44,7 @@ use App\Http\Controllers\api\v1\admin\BasketController as AdminBasketController;
 use App\Http\Controllers\api\v1\TaxController as Tax;
 use App\Http\Controllers\api\v1\TransferController as Transfer;
 use App\Http\Controllers\api\v1\ProductController;
+use App\Http\Controllers\api\v1\RecommendationController;
 use App\Http\Controllers\api\v1\SearchController;
 use App\Http\Controllers\api\v1\CategoryController;
 use App\Http\Controllers\api\v1\UserProductController;
@@ -169,6 +170,7 @@ Route::prefix('v1')->namespace('App\Http\Controllers\api\v1')->group(function ()
 });
 Route::prefix('v1')->namespace('App\Http\Controllers\api\v1')->middleware(['auth:api'])->group(function () {
     Route::post('/checkForUpdate', [MobileController::class, 'checkForUpdate']);
+    Route::get('/product/recommendations', [RecommendationController::class, 'index']);
     Route::prefix('users')->group(function () {
         Route::get('payment/result', [\App\Http\Controllers\api\v1\PaymentResultController::class, 'status']);
         Route::post('/verify', [AuthController::class, 'verify']);
