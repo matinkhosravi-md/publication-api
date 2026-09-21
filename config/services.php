@@ -30,4 +30,12 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'chatbot' => [
+        // This endpoint is intentionally kept server-side. The frontend must
+        // call this Laravel API rather than the private completion service.
+        'url' => env('CHATBOT_URL'),
+        'key' => env('CHATBOT_KEY'),
+        'timeout' => (int) env('CHATBOT_TIMEOUT', 30),
+    ],
+
 ];

@@ -174,6 +174,11 @@ class User extends Authenticatable implements JWTSubject
         return $this->hasMany(Annotation::class);
     }
 
+    public function chatMessages(): HasMany
+    {
+        return $this->hasMany(ChatMessage::class);
+    }
+
     public function advertisements(): HasMany
     {
         return $this->hasMany(Advertisement::class);

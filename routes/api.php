@@ -173,6 +173,7 @@ Route::prefix('v1')->namespace('App\Http\Controllers\api\v1')->middleware(['auth
         Route::get('payment/result', [\App\Http\Controllers\api\v1\PaymentResultController::class, 'status']);
         Route::post('/verify', [AuthController::class, 'verify']);
         Route::get('/resend', [AuthController::class, 'resend']);
+        Route::post('/chatbot/chat', [\App\Http\Controllers\api\v1\ChatbotController::class, 'chat']);
         Route::prefix('coworkers')->group(function () {
             Route::get('index', [UserCoworkerController::class, 'index']);
         });
