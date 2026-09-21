@@ -17,7 +17,6 @@ class CreateBannersTable extends Migration
             $table->id();
             $table->unsignedBigInteger('product_id')->nullable();
             $table->unsignedBigInteger('package_id')->nullable();
-            $table->unsignedBigInteger('category_id ')->nullable();
             $table->string('image');
             $table->string('href')->nullable();
             $table->enum('status', ['active', 'disable']);
@@ -26,7 +25,6 @@ class CreateBannersTable extends Migration
             $table->string('page');
             $table->foreign('product_id')->references('id')->on('products')->cascadeOnDelete();
             $table->foreign('package_id')->references('id')->on('packages')->cascadeOnDelete();
-            $table->foreign('category_id')->references('id')->on('categories')->cascadeOnDelete();
             $table->softDeletes();
             $table->timestamps();
         });

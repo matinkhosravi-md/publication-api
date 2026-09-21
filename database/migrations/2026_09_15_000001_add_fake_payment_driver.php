@@ -9,6 +9,7 @@ class AddFakePaymentDriver extends Migration
     {
         if (DB::getDriverName() !== 'mysql') return;
         $column = DB::selectOne("SHOW COLUMNS FROM payments LIKE 'driver'");
+        if (!$column) return;
         // String-based installations already accept an additive provider.
         if (strpos($column->Type, 'enum(') !== 0 || strpos($column->Type, "'fake'") !== false) return;
         $type = substr($column->Type, 0, -1).",'fake')";
