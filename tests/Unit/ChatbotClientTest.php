@@ -142,6 +142,45 @@ class ChatbotClientTest extends TestCase
         });
     }
 
+    public function test_string_false_rag_flag_uses_the_openai_branch(): void
+    {
+        config([
+            'services.chatbot.rag_activated' => 'false',
+            'services.chatbot.url' => 'http://invalid-rag.test/completions',
+            'services.chatbot.key' => null,
+            'services.openai.base_url' => 'http://openai-compatible.test/v1',
+            'services.openai.key' => 'test-openai-key',
+            'services.openai.model' => 'test-model',
+        ]);
+        Http::fake([
+            'http://openai-compatible.test/*' => Http::response([
+                'choices' => [['message' => ['content' => 'OpenAI answer']]],
+            ], 200),
+        ]);
+
+        $this->assertSame('OpenAI answer', app(ChatbotClient::class)->complete('Question', []));
+
+        Http::assertSent(function ($request) {
+            return $request->url() === 'http://openai-compatible.test/v1/chat/completions';
+        });
+    }
+
+    public function test_malformed_openai_response_is_rejected_without_an_array_access_warning(): void
+    {
+        config([
+            'services.chatbot.rag_activated' => false,
+            'services.openai.base_url' => 'http://openai-compatible.test/v1',
+            'services.openai.key' => 'test-openai-key',
+            'services.openai.model' => 'test-model',
+        ]);
+        Http::fake([
+            '*' => Http::response(['choices' => [['message' => null]]], 200),
+        ]);
+
+        $this->expectException(\App\Exceptions\ChatbotException::class);
+        app(ChatbotClient::class)->complete('Question', []);
+    }
+
     public function test_non_rag_branch_accepts_a_base_url_that_already_contains_chat_completions(): void
     {
         config([
