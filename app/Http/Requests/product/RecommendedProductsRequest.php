@@ -30,6 +30,11 @@ class RecommendedProductsRequest extends FormRequest
 
     private function configured(string $key, $default)
     {
-        return function_exists('config') ? config($key, $default) : $default;
+        return $this->configurationIsAvailable() ? config($key, $default) : $default;
+    }
+
+    private function configurationIsAvailable(): bool
+    {
+        return function_exists('config') && function_exists('app') && app()->bound('config');
     }
 }

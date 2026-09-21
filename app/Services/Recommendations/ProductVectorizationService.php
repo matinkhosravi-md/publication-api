@@ -69,7 +69,7 @@ class ProductVectorizationService
                 'rating_count' => $reputation['rating_count'],
                 'status' => (string) $product->status,
                 'text_hash' => hash('sha256', $text),
-                'embedding_model' => (string) (function_exists('config') ? config('services.openai.embedding_model') : ''),
+                'embedding_model' => (string) $this->configured('services.openai.embedding_model', ''),
             ],
         ];
     }
@@ -108,5 +108,12 @@ class ProductVectorizationService
             'processed' => count($points),
             'failed' => $failed,
         ];
+    }
+
+    private function configured(string $key, $default)
+    {
+        return function_exists('config') && function_exists('app') && app()->bound('config')
+            ? config($key, $default)
+            : $default;
     }
 }

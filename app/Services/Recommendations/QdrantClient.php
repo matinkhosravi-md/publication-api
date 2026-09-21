@@ -79,7 +79,7 @@ class QdrantClient implements VectorStoreInterface
         try {
             $this->request('DELETE', $this->collectionPath());
         } catch (RecommendationServiceException $exception) {
-            if ($this->collectionInfo() !== null) {
+            if ($exception->getCode() !== 404) {
                 throw $exception;
             }
         }

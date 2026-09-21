@@ -83,21 +83,21 @@ class ProductRecommendationService
      */
     public function recommend(User $user, int $limit)
     {
-        $ids = array_slice($this->candidateIds($user), 0, $limit);
-        if (!$ids) {
+        $candidateIds = $this->candidateIds($user);
+        if (!$candidateIds) {
             return Product::query()->whereRaw('1 = 0')->get();
         }
 
         $products = Product::query()
             ->with(['publisher', 'categories', 'tags', 'creators', 'images'])
-            ->whereIn('id', $ids)
+            ->whereIn('id', $candidateIds)
             ->where('status', 'enable')
             ->get()
             ->keyBy('id');
 
-        return collect($ids)->map(function ($id) use ($products) {
+        return collect($candidateIds)->map(function ($id) use ($products) {
             return $products->get($id);
-        })->filter()->values();
+        })->filter()->take($limit)->values();
     }
 
     /**
@@ -162,11 +162,18 @@ class ProductRecommendationService
 
     private function usesRedis(): bool
     {
-        return function_exists('config') && config('cache.default') === 'redis';
+        return function_exists('config')
+            && function_exists('app')
+            && app()->bound('config')
+            && config('cache.default') === 'redis';
     }
 
     private function configured(string $key, $default)
     {
-        return function_exists('config') ? config($key, $default) : $default;
+        return function_exists('config')
+            && function_exists('app')
+            && app()->bound('config')
+            ? config($key, $default)
+            : $default;
     }
 }

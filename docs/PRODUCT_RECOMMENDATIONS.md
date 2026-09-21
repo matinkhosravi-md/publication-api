@@ -70,6 +70,12 @@ GET /api/v1/product/recommendations?n=5
 Authorization: Bearer <jwt-token>
 ```
 
+The same endpoint is available under the existing authenticated user-product namespace:
+
+```http
+GET /api/v1/users/product/recommendations?n=5
+```
+
 The `n` query parameter is optional and defaults to `5`. It must be between `1` and `RECOMMENDATIONS_MAX_LIMIT`.
 
 The endpoint is protected by the existing `auth:api` JWT middleware. It gathers products in the user's library and products from completed orders, including products contained in purchased packages. Pending, canceled, deleted, and unrelated products are not treated as acquired.

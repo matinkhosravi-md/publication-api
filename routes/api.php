@@ -310,6 +310,7 @@ Route::prefix('v1')->namespace('App\Http\Controllers\api\v1')->middleware(['auth
                     Route::get('/byType', [\App\Http\Controllers\api\v1\HomeProductTypeController::class, 'index']);
                     Route::get('/showTypeOfProducts', [ProductController::class, 'showTypeOfProducts']);
                     Route::get('/similarProduct', [ProductController::class, 'similarProduct']);
+                    Route::get('/recommendations', [RecommendationController::class, 'index']);
                     Route::get('/recommendedProduct', [ProductController::class, 'recommendedProduct']);
                     Route::get('/showByPublisherId', [ProductController::class, 'showByPublisherId']);
                     Route::get('/showSampleOfProduct', [ProductController::class, 'showSampleOfProduct']);
